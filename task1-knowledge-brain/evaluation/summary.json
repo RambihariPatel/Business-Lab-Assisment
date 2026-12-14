@@ -1,0 +1,38 @@
+[
+  {
+    "model": "offline-retrieval-only",
+    "retrieval_mode": "hybrid",
+    "total_cases": 25,
+    "pass_rate_pct": 68.0,
+    "citation_compliance_pct": 100.0,
+    "median_latency_ms": 21,
+    "p95_latency_ms": 23,
+    "avg_cost_usd": 0.0,
+    "avg_cost_inr": 0.0,
+    "total_cost_usd": 0.0
+  },
+  {
+    "model": "offline-retrieval-only",
+    "retrieval_mode": "vector",
+    "total_cases": 25,
+    "pass_rate_pct": 60.0,
+    "citation_compliance_pct": 100.0,
+    "median_latency_ms": 12,
+    "p95_latency_ms": 13,
+    "avg_cost_usd": 0.0,
+    "avg_cost_inr": 0.0,
+    "total_cost_usd": 0.0
+  },
+  {
+    "model": "offline-retrieval-only",
+    "retrieval_mode": "keyword",
+    "total_cases": 25,
+    "pass_rate_pct": 64.0,
+    "citation_compliance_pct": 100.0,
+    "median_latency_ms": 19,
+    "p95_latency_ms": 28,
+    "avg_cost_usd": 0.0,
+    "avg_cost_inr": 0.0,
+    "total_cost_usd": 0.0
+  }
+]

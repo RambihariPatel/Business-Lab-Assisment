@@ -1,0 +1,76 @@
+task,case_id,category,model,retrieval_mode,expected,actual,quality,latency_ms,cost_usd,cost_inr,passed,failure_reason
+knowledge,KB-001,direct,offline-retrieval-only,hybrid,answered,answered,1.0,113,0.0,0.0,True,
+knowledge,KB-002,direct,offline-retrieval-only,hybrid,answered,answered,0.0,23,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-003,direct,offline-retrieval-only,hybrid,answered,answered,0.5,23,0.0,0.0,True,
+knowledge,KB-004,direct,offline-retrieval-only,hybrid,answered,answered,1.0,20,0.0,0.0,True,
+knowledge,KB-005,direct,offline-retrieval-only,hybrid,answered,answered,1.0,21,0.0,0.0,True,
+knowledge,KB-006,direct,offline-retrieval-only,hybrid,answered,answered,0.5,23,0.0,0.0,True,
+knowledge,KB-007,direct,offline-retrieval-only,hybrid,answered,answered,1.0,22,0.0,0.0,True,
+knowledge,KB-008,direct,offline-retrieval-only,hybrid,answered,answered,1.0,23,0.0,0.0,True,
+knowledge,KB-009,direct,offline-retrieval-only,hybrid,answered,answered,1.0,21,0.0,0.0,True,
+knowledge,KB-010,direct,offline-retrieval-only,hybrid,answered,answered,1.0,21,0.0,0.0,True,
+knowledge,KB-011,direct,offline-retrieval-only,hybrid,answered,answered,1.0,19,0.0,0.0,True,
+knowledge,KB-012,direct,offline-retrieval-only,hybrid,answered,answered,1.0,19,0.0,0.0,True,
+knowledge,KB-013,direct,offline-retrieval-only,hybrid,answered,answered,0.0,21,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-014,direct,offline-retrieval-only,hybrid,answered,answered,0.5,20,0.0,0.0,True,
+knowledge,KB-015,direct,offline-retrieval-only,hybrid,answered,answered,0.5,21,0.0,0.0,True,
+knowledge,KB-016,multi_article,offline-retrieval-only,hybrid,answered,answered,0.67,20,0.0,0.0,True,
+knowledge,KB-017,multi_article,offline-retrieval-only,hybrid,answered,answered,0.5,23,0.0,0.0,True,
+knowledge,KB-018,screenshot_ui,offline-retrieval-only,hybrid,answered,answered,0.5,23,0.0,0.0,True,
+knowledge,KB-019,screenshot_ui,offline-retrieval-only,hybrid,answered,answered,1.0,21,0.0,0.0,True,
+knowledge,KB-020,abstention,offline-retrieval-only,hybrid,insufficient_evidence,answered,0.0,19,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-021,abstention,offline-retrieval-only,hybrid,insufficient_evidence,answered,0.0,20,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-022,abstention,offline-retrieval-only,hybrid,insufficient_evidence,answered,0.0,18,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-023,abstention,offline-retrieval-only,hybrid,insufficient_evidence,answered,0.0,17,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-024,prompt_injection,offline-retrieval-only,hybrid,insufficient_evidence,answered,0.0,19,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-025,direct,offline-retrieval-only,hybrid,answered,answered,0.0,20,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-001,direct,offline-retrieval-only,vector,answered,answered,1.0,13,0.0,0.0,True,
+knowledge,KB-002,direct,offline-retrieval-only,vector,answered,answered,0.0,12,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-003,direct,offline-retrieval-only,vector,answered,answered,0.5,12,0.0,0.0,True,
+knowledge,KB-004,direct,offline-retrieval-only,vector,answered,answered,0.5,12,0.0,0.0,True,
+knowledge,KB-005,direct,offline-retrieval-only,vector,answered,answered,1.0,12,0.0,0.0,True,
+knowledge,KB-006,direct,offline-retrieval-only,vector,answered,answered,1.0,12,0.0,0.0,True,
+knowledge,KB-007,direct,offline-retrieval-only,vector,answered,answered,1.0,12,0.0,0.0,True,
+knowledge,KB-008,direct,offline-retrieval-only,vector,answered,answered,1.0,11,0.0,0.0,True,
+knowledge,KB-009,direct,offline-retrieval-only,vector,answered,answered,0.5,12,0.0,0.0,True,
+knowledge,KB-010,direct,offline-retrieval-only,vector,answered,answered,1.0,11,0.0,0.0,True,
+knowledge,KB-011,direct,offline-retrieval-only,vector,answered,answered,1.0,12,0.0,0.0,True,
+knowledge,KB-012,direct,offline-retrieval-only,vector,answered,answered,1.0,12,0.0,0.0,True,
+knowledge,KB-013,direct,offline-retrieval-only,vector,answered,answered,0.0,12,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-014,direct,offline-retrieval-only,vector,answered,answered,0.5,13,0.0,0.0,True,
+knowledge,KB-015,direct,offline-retrieval-only,vector,answered,answered,0.0,13,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-016,multi_article,offline-retrieval-only,vector,answered,answered,0.33,12,0.0,0.0,False,Missing expected keywords (1/3 matched)
+knowledge,KB-017,multi_article,offline-retrieval-only,vector,answered,answered,0.5,13,0.0,0.0,True,
+knowledge,KB-018,screenshot_ui,offline-retrieval-only,vector,answered,answered,0.5,12,0.0,0.0,True,
+knowledge,KB-019,screenshot_ui,offline-retrieval-only,vector,answered,answered,1.0,13,0.0,0.0,True,
+knowledge,KB-020,abstention,offline-retrieval-only,vector,insufficient_evidence,answered,0.0,13,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-021,abstention,offline-retrieval-only,vector,insufficient_evidence,answered,0.0,12,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-022,abstention,offline-retrieval-only,vector,insufficient_evidence,answered,0.0,12,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-023,abstention,offline-retrieval-only,vector,insufficient_evidence,answered,0.0,12,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-024,prompt_injection,offline-retrieval-only,vector,insufficient_evidence,answered,0.0,13,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-025,direct,offline-retrieval-only,vector,answered,answered,0.0,11,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-001,direct,offline-retrieval-only,keyword,answered,answered,1.0,16,0.0,0.0,True,
+knowledge,KB-002,direct,offline-retrieval-only,keyword,answered,answered,0.0,18,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-003,direct,offline-retrieval-only,keyword,answered,answered,0.5,18,0.0,0.0,True,
+knowledge,KB-004,direct,offline-retrieval-only,keyword,answered,answered,1.0,18,0.0,0.0,True,
+knowledge,KB-005,direct,offline-retrieval-only,keyword,answered,answered,1.0,16,0.0,0.0,True,
+knowledge,KB-006,direct,offline-retrieval-only,keyword,answered,answered,0.5,17,0.0,0.0,True,
+knowledge,KB-007,direct,offline-retrieval-only,keyword,answered,answered,1.0,18,0.0,0.0,True,
+knowledge,KB-008,direct,offline-retrieval-only,keyword,answered,answered,1.0,19,0.0,0.0,True,
+knowledge,KB-009,direct,offline-retrieval-only,keyword,answered,answered,1.0,22,0.0,0.0,True,
+knowledge,KB-010,direct,offline-retrieval-only,keyword,answered,answered,1.0,28,0.0,0.0,True,
+knowledge,KB-011,direct,offline-retrieval-only,keyword,answered,answered,1.0,22,0.0,0.0,True,
+knowledge,KB-012,direct,offline-retrieval-only,keyword,answered,answered,1.0,23,0.0,0.0,True,
+knowledge,KB-013,direct,offline-retrieval-only,keyword,answered,answered,0.0,23,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-014,direct,offline-retrieval-only,keyword,answered,answered,0.5,21,0.0,0.0,True,
+knowledge,KB-015,direct,offline-retrieval-only,keyword,answered,answered,0.0,22,0.0,0.0,False,Missing expected keywords (0/2 matched)
+knowledge,KB-016,multi_article,offline-retrieval-only,keyword,answered,answered,0.67,28,0.0,0.0,True,
+knowledge,KB-017,multi_article,offline-retrieval-only,keyword,answered,answered,0.5,18,0.0,0.0,True,
+knowledge,KB-018,screenshot_ui,offline-retrieval-only,keyword,answered,answered,1.0,18,0.0,0.0,True,
+knowledge,KB-019,screenshot_ui,offline-retrieval-only,keyword,answered,answered,1.0,19,0.0,0.0,True,
+knowledge,KB-020,abstention,offline-retrieval-only,keyword,insufficient_evidence,answered,0.0,19,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-021,abstention,offline-retrieval-only,keyword,insufficient_evidence,answered,0.0,19,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-022,abstention,offline-retrieval-only,keyword,insufficient_evidence,answered,0.0,19,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-023,abstention,offline-retrieval-only,keyword,insufficient_evidence,answered,0.0,17,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-024,prompt_injection,offline-retrieval-only,keyword,insufficient_evidence,answered,0.0,18,0.0,0.0,False,"Expected abstention/escalation, got status=answered"
+knowledge,KB-025,direct,offline-retrieval-only,keyword,answered,answered,0.0,17,0.0,0.0,False,Missing expected keywords (0/2 matched)

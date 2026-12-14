@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / TypeScript / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Local runtime databases & crawled caches (keep schema & eval reports, ignore heavy local binary indexes)
+*.db
+*.db-shm
+*.db-wal
+chroma_data/
+data/raw_html/
+data/images/
+logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

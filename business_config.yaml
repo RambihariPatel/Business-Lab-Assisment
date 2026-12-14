@@ -1,0 +1,51 @@
+# Plug-and-play business configuration
+# Swap these values to adapt AI Tech Consultant to any software or service business.
+
+business:
+  name: "Brilliant Directories Tech Consulting"
+  product_name: "Brilliant Directories"
+  support_email: "support@bd-consulting.example"
+  brand_voice: >
+    Helpful, clear, concise, and professional. Never invent undocumented product features.
+    Always cite official help center articles when answering product questions.
+    Never promise refunds, discounts, custom delivery dates, or pricing commitments
+    without explicit human approval.
+
+knowledge_source:
+  name: "Brilliant Directories Solution Center"
+  sitemap_url: "https://support.brilliantdirectories.com/support/sitemap.xml"
+  allowed_url_prefix: "https://support.brilliantdirectories.com/support/solutions/articles/"
+  daily_sync_hour_utc: 2
+  crawl_delay_seconds: 0.5
+  max_concurrency: 4
+  max_retries: 3
+
+inbox_policies:
+  autonomy_streak_threshold: 20
+  # Categories permanently blocked from autonomous sending regardless of streak
+  never_auto_send_categories:
+    - refund_cancellation
+    - complaint
+    - quote_request
+    - project_request
+  # Categories eligible for controlled autonomy after 20 consecutive unedited drafts
+  autonomy_eligible_categories:
+    - how_to
+    - troubleshooting
+    - follow_up
+  escalation_keywords:
+    - lawyer
+    - legal
+    - chargeback
+    - gdpr
+    - data breach
+    - hacked
+    - lawsuit
+
+consulting_pricing:
+  hourly_rate_usd: 120
+  currency: "USD"
+  currency_symbol: "$"
+  tax_note: "Estimates exclude applicable taxes and third-party SaaS/payment gateway fees."
+  validity_days: 30
+  contingency_percent: 15
