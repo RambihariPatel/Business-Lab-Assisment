@@ -1,0 +1,28 @@
+MEETING TRANSCRIPT: Meeting B — E-Commerce Checkout & Automated Billing Workflow
+Project: Artisan Market Hub Checkout & ERP Sync
+Date: 2026-10-10
+Participants:
+- Daniel Okafor (Operations Director, Artisan Market Hub — Client)
+- Alex Chen (Senior Tech Consultant — Agency)
+
+[00:00:12] Alex Chen: Hi Daniel, thanks for hopping on. Tell me about the checkout and billing workflow changes you need for Artisan Market Hub.
+
+[00:00:26] Daniel Okafor: We run a directory of 650 independent makers and food artisans on Brilliant Directories. Right now we only accept manual bank transfers for annual vendor plans, which is killing conversions. We need four things for our Q4 launch.
+
+[00:00:55] Daniel Okafor: First, we need Stripe connected for recurring monthly and annual vendor memberships, plus PayPal as a backup option if Brilliant Directories supports it alongside Stripe. We also need promo/coupon codes for our Black Friday 30% off campaign.
+
+[00:01:30] Alex Chen: Stripe recurring memberships and coupon codes are standard platform capabilities—I'll verify exact PayPal multi-gateway limitations in our Knowledge Brain so we don't promise something unsupported. What's second?
+
+[00:01:48] Daniel Okafor: Second, automated checkout and member notifications. Whenever a vendor upgrades, cancels, or receives a customer lead, we want branded email notifications sent immediately—and if a payment fails, we want an automated retry/dunning alert to our ops team.
+
+[00:02:25] Alex Chen: Email templates are built in, whereas custom failed-payment dunning alerts may need Stripe webhooks. What are items three and four?
+
+[00:02:40] Daniel Okafor: Third, we need every paid membership invoice synced automatically into QuickBooks Online with tax codes mapped by US state. We aren't sure if Zapier webhooks can handle multi-state tax mapping or if that needs a custom middleware service.
+
+[00:03:18] Daniel Okafor: Fourth, at checkout we want to add a custom "Vendor Liability Insurance Upload" step so vendors must upload a PDF certificate before their paid listing goes live, with an admin approval toggle.
+
+[00:03:55] Alex Chen: That insurance PDF gating step will definitely need custom form/workflow validation. What external dependencies and deadline should we note?
+
+[00:04:12] Daniel Okafor: Our finance team needs to hand over Stripe live keys, QuickBooks Online sandbox credentials, and the state tax mapping table. Target go-live is November 15, 2026 before Black Friday promos start. Budget ceiling is $7,500. Do NOT modify our public directory design or SEO pages—this project is strictly checkout, notifications, and billing automation.
+
+[00:04:50] Alex Chen: Crystal clear. I'll check Brilliant Directories documentation for Stripe/PayPal, coupons, email templates, and Zapier webhooks, separate configuration from custom work, and prepare the SOW and hour estimates.

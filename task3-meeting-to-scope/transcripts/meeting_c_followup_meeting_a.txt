@@ -1,0 +1,30 @@
+MEETING TRANSCRIPT: Meeting C — Follow-up & Scope Change Review (Continuation of Meeting A)
+Project: LocalHome Pros Directory Modernization
+Date: 2026-10-14
+Participants:
+- Maya Patel (Founder, LocalHome Pros — Client)
+- Alex Chen (Senior Tech Consultant — Agency)
+
+[00:00:10] Alex Chen: Hi Maya, thanks for reviewing our approved Scope of Work from Meeting A. You mentioned a few changes after talking with your co-founder—let's walk through each one so we keep the scope and estimate accurate.
+
+[00:00:28] Maya Patel: Yes! First, good news—we decided to REMOVE the full-width looping video hero banner on the homepage. Our marketing advisor said video slows down mobile load time, so please drop that deliverable completely and take those hours off the estimate.
+
+[00:00:55] Alex Chen: Noted—we will remove the homepage video hero banner from scope and deduct those hours. What's next?
+
+[00:01:08] Maya Patel: Second, we want to MODIFY how mobile search works. Instead of just cleaner search result cards, we now want a sticky bottom "Filter & Sort" drawer on mobile that opens an overlay with instant result counts without reloading the whole page.
+
+[00:01:36] Alex Chen: Okay, an interactive sticky filter drawer with dynamic result counts is a meaningful upgrade over standard card styling—I'll re-estimate that as a modified requirement.
+
+[00:01:52] Maya Patel: Third, we need to ADD a new search filter for "Zip-Code Radius (5 / 10 / 25 / 50 miles)" combined with a "Financing Available" checkbox filter for high-ticket roofing and HVAC jobs.
+
+[00:02:20] Alex Chen: Got it—I'll check if zip-code radius is partially supported by existing Google Maps radius settings and scope the custom Financing Available filter attribute.
+
+[00:02:35] Maya Patel: Fourth, our timeline moved up. A local TV station wants to feature LocalHome Pros on November 6, 2026, so we need launch pulled forward by two full weeks from November 20 to November 6, 2026.
+
+[00:03:02] Alex Chen: Pulling the launch date forward by two weeks adds schedule compression risk—we'll flag that explicitly in the revised proposal. Anything else?
+
+[00:03:18] Maya Patel: One more big idea my co-founder asked about—since 70% of users are on phones, could we also build a native iOS and Android mobile app with push notifications for contractor quotes and squeeze it into the same $6,000 budget?
+
+[00:03:45] Alex Chen: I want to be completely transparent: a native iOS and Android app with push notifications is well outside our approved web modernization baseline and cannot fit inside the $6,000 budget or November 6 deadline. I will flag it as an Out-of-Scope Extra Quote item so you can review a separate Phase 2 estimate without delaying your November 6 web launch.
+
+[00:04:15] Maya Patel: That makes total sense. Send over the updated scope, change report showing what was added, modified, removed, and quoted extra, and we'll review once your team approves it internally.

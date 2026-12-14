@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "routed",
+    "model_routing": "offline-deterministic+kb",
+    "total_cases": 25,
+    "pass_rate_pct": 96.0,
+    "avg_meeting_latency_ms": 1776,
+    "avg_cost_per_meeting_usd": 0.0,
+    "avg_cost_per_meeting_inr": 0.0,
+    "total_cost_usd": 0.0
+  }
+]

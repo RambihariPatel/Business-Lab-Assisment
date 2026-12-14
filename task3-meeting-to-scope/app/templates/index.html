@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting to Scope — AI Tech Consultant</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --primary: #2563eb;
+      --success: #15803d; --warn: #b45309; --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    nav { background: #0f172a; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; font-size: 16px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+    .nav-links a.active, .nav-links a:hover { background: #1e293b; color: #fff; }
+    .container { max-width: 1240px; margin: 20px auto; padding: 0 20px; }
+    .banner { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+    .banner-ok { background: #dcfce7; color: var(--success); border: 1px solid #bbf7d0; }
+    .banner-err { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: #fff; }
+    .item.selected { border-color: var(--primary); background: #eff6ff; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-ok { background: #dcfce7; color: var(--success); }
+    .b-warn { background: #fef3c7; color: var(--warn); }
+    .b-err { background: #fee2e2; color: var(--danger); }
+    .b-info { background: #dbeafe; color: #1d4ed8; }
+    .b-muted { background: #e2e8f0; color: #334155; }
+    button { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ok { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    select, input, textarea { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); }
+    .roi-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 12px 14px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+    .diff-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 8px; margin: 12px 0; }
+    pre { background: #f8fafc; border: 1px solid var(--border); padding: 14px; border-radius: 8px; white-space: pre-wrap; font-family: inherit; font-size: 13px; max-height: 400px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">AI Tech Consultant · {{ product_name }}</div>
+    <div class="nav-links">
+      <a href="http://127.0.0.1:8001/">1. Knowledge Brain</a>
+      <a href="http://127.0.0.1:3000/">2. Inbox Agent</a>
+      <a href="http://127.0.0.1:8003/" class="active">3. Meeting to Scope</a>
+      <a href="/docs" target="_blank">API Docs</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="kb-banner" class="banner banner-ok">Checking Task 1 Knowledge Brain API connection...</div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0;">Client Projects</h3>
+          <div id="projects-list"></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">Meeting Transcripts</h4>
+          <div id="meetings-list"></div>
+          <div class="row">
+            <select id="model-mode">
+              <option value="routed">Routed (Haiku Extract + Sonnet Scope/Diff)</option>
+              <option value="fast">All Fast (Claude Haiku)</option>
+              <option value="strong">All Strong (Claude Sonnet)</option>
+            </select>
+            <button class="btn-primary" style="width:100%;" onclick="runPipeline()">Run 5-Agent Scope Pipeline</button>
+          </div>
+          <div id="run-status" style="margin-top:10px; font-size:12px; color:var(--primary);"></div>
+        </div>
+      </div>
+
+      <div id="workspace-pane">
+        <div class="card">
+          <p style="color:var(--muted);">Select a project and meeting transcript on the left, then click <strong>Run 5-Agent Scope Pipeline</strong>.<br/>Tip: Generate &amp; Approve <strong>Meeting A</strong> first, then run <strong>Meeting C (Follow-up)</strong> to see the Approved-Baseline Scope Diff and Out-of-Scope Extra Quote detection!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedProject = null;
+    let selectedMeeting = null;
+    let revisions = [];
+    let activeRevision = null;
+
+    async function checkHealth() {
+      const resp = await fetch('/api/health');
+      const d = await resp.json();
+      const b = document.getElementById('kb-banner');
+      if (d.knowledge_brain.ok) {
+        b.className = 'banner banner-ok';
+        b.innerHTML = '<strong>Task 1 Knowledge Brain API Connected:</strong> ' + d.knowledge_brain.detail + ' · Feasibility Agent checks built-in settings automatically.';
+      } else {
+        b.className = 'banner banner-err';
+        b.innerHTML = '<strong>Knowledge Brain Unavailable:</strong> ' + d.knowledge_brain.detail + ' — Requirements will be marked Needs Clarification instead of guessing.';
+      }
+    }
+
+    async function loadProjects() {
+      const resp = await fetch('/api/projects');
+      const projs = await resp.json();
+      if (!selectedProject && projs.length) selectedProject = projs[0];
+      document.getElementById('projects-list').innerHTML = projs.map(p => `
+        <div class="item ${selectedProject && selectedProject.project_id === p.project_id ? 'selected' : ''}" onclick="pickProject('${p.project_id}', '${p.name.replace(/'/g, '')}')">
+          <strong>${p.name}</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">${p.client_name} · ${p.meeting_count} meetings · ${p.revision_count} versions</div>
+        </div>
+      `).join('');
+      if (selectedProject) {
+        await loadMeetings(selectedProject.project_id);
+        await loadRevisions(selectedProject.project_id);
+      }
+    }
+
+    async function pickProject(pid, pname) {
+      selectedProject = { project_id: pid, name: pname };
+      selectedMeeting = null;
+      activeRevision = null;
+      await loadProjects();
+    }
+
+    async function loadMeetings(pid) {
+      const resp = await fetch(`/api/projects/${pid}/meetings`);
+      const mtgs = await resp.json();
+      if (!selectedMeeting && mtgs.length) selectedMeeting = mtgs[0];
+      document.getElementById('meetings-list').innerHTML = mtgs.map(m => `
+        <div class="item ${selectedMeeting && selectedMeeting.meeting_id === m.meeting_id ? 'selected' : ''}" onclick='pickMeeting(${JSON.stringify(m.meeting_id)})'>
+          <div style="display:flex; justify-content:space-between;">
+            <strong style="font-size:13px;">${m.title}</strong>
+            ${m.is_followup ? '<span class="badge b-warn">FOLLOW-UP</span>' : '<span class="badge b-info">INITIAL</span>'}
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">Date: ${m.meeting_date} · ${m.transcript_text.length} chars</div>
+        </div>
+      `).join('');
+    }
+
+    function pickMeeting(mid) {
+      selectedMeeting = { meeting_id: mid };
+      loadMeetings(selectedProject.project_id);
+    }
+
+    async function loadRevisions(pid) {
+      const resp = await fetch(`/api/projects/${pid}/revisions`);
+      revisions = await resp.json();
+      if (revisions.length) {
+        activeRevision = revisions[0];
+        renderRevision();
+      } else {
+        document.getElementById('workspace-pane').innerHTML = '<div class="card"><p style="color:var(--muted);">No scope revisions generated for this project yet. Click <strong>Run 5-Agent Scope Pipeline</strong> on the left.</p></div>';
+      }
+    }
+
+    async function runPipeline() {
+      if (!selectedProject || !selectedMeeting) return;
+      const st = document.getElementById('run-status');
+      st.textContent = 'Running 5 agents (Transcript Analyst → Task 1 Feasibility → Scope → Estimation → Proposal/Diff)...';
+      const resp = await fetch(`/api/projects/${selectedProject.project_id}/generate`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          meeting_id: selectedMeeting.meeting_id,
+          model_mode: document.getElementById('model-mode').value
+        })
+      });
+      if (!resp.ok) {
+        const err = await resp.json();
+        st.innerHTML = `<span style="color:var(--danger);">${err.detail}</span>`;
+        return;
+      }
+      st.textContent = 'Scope, estimate, and proposal generated! Review below before approving.';
+      await loadRevisions(selectedProject.project_id);
+      await loadProjects();
+    }
+
+    function selectRevision(revId) {
+      activeRevision = revisions.find(r => r.revision_id === revId);
+      renderRevision();
+    }
+
+    function renderRevision() {
+      const r = activeRevision;
+      if (!r) return;
+      const statusBadge = r.approval_status === 'approved' || r.approval_status === 'sent' ? 'b-ok' : r.approval_status === 'rejected' ? 'b-err' : 'b-warn';
+
+      const feasById = Object.fromEntries(r.feasibility.map(f => [f.req_id, f]));
+      const reqRows = r.extraction.requirements.map(req => {
+        const f = feasById[req.req_id];
+        const fClass = f ? (f.classification === 'existing_setting' ? 'b-ok' : f.classification === 'custom_dev' ? 'b-err' : 'b-warn') : 'b-muted';
+        return `
+          <tr>
+            <td><strong>${req.req_id}</strong><br/><span class="badge b-muted">${req.status}</span></td>
+            <td><strong>${req.title}</strong><div style="font-size:12px; color:var(--muted);">${req.description}</div>
+              <div style="font-size:11px; color:#475569; margin-top:4px;"><em>"${req.source_quote}"</em> — ${req.speaker} ${req.timestamp}</div>
+            </td>
+            <td>${f ? `<span class="badge ${fClass}">${f.classification}</span><div style="font-size:11px; margin-top:4px;">${f.recommended_approach}</div>` : 'Removed'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const estRows = r.estimate.tasks.map(t => `
+        <tr>
+          <td>${t.task_id}</td>
+          <td><strong>${t.title}</strong> ${t.is_configuration_only ? '<span class="badge b-ok">Built-in Config</span>' : ''}</td>
+          <td>${t.phase}</td>
+          <td>${t.low_hours}h</td>
+          <td><strong>${t.likely_hours}h</strong></td>
+          <td>${t.high_hours}h</td>
+        </tr>
+      `).join('');
+
+      const diffHtml = r.diff_report ? `
+        <div class="diff-box">
+          <h4 style="margin-top:0;">Scope Change Report vs. Approved Baseline v${r.diff_report.baseline_version}</h4>
+          <p style="font-size:13px; margin:4px 0;">${r.diff_report.summary}<br/><strong>Timeline Impact:</strong> ${r.diff_report.timeline_impact}<br/>
+          <strong>In-Scope Net Delta:</strong> ${r.diff_report.net_delta_hours_likely >= 0 ? '+' : ''}${r.diff_report.net_delta_hours_likely}h ·
+          <strong>Out-of-Scope Extra Quote:</strong> ${r.diff_report.extra_quote_hours_likely}h</p>
+          <table>
+            <thead><tr><th>Change</th><th>Item</th><th>Delta Hrs</th><th>Rationale</th></tr></thead>
+            <tbody>
+              ${r.diff_report.items.map(i => `
+                <tr>
+                  <td><span class="badge ${i.change_type === 'out_of_scope_extra_quote' ? 'b-err' : i.change_type === 'removed' ? 'b-muted' : 'b-warn'}">${i.change_type}</span></td>
+                  <td><strong>${i.title}</strong></td>
+                  <td>${i.delta_hours_likely >= 0 ? '+' : ''}${i.delta_hours_likely}h ${i.requires_extra_quote ? '<br/><span class="badge b-err">QUOTE EXTRA</span>' : ''}</td>
+                  <td style="font-size:12px;">${i.rationale}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      document.getElementById('workspace-pane').innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span style="font-weight:700; font-size:17px;">Revision v${r.version_number}</span>
+              <span class="badge ${statusBadge}" style="margin-left:8px;">${r.approval_status.toUpperCase()}</span>
+              <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+                ${r.model_routing} · ${r.latency_ms}ms · $${r.cost_usd.toFixed(5)} (₹${r.cost_inr.toFixed(2)}) · Chunks: ${r.extraction.chunks_processed}
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select style="width:auto;" onchange="selectRevision(this.value)">
+                ${revisions.map(rv => `<option value="${rv.revision_id}" ${rv.revision_id === r.revision_id ? 'selected' : ''}>v${rv.version_number} (${rv.approval_status})</option>`).join('')}
+              </select>
+              <button class="btn-ok" onclick="approveRev('${r.revision_id}', 'approve')">Approve Baseline</button>
+              <button class="btn-danger" onclick="approveRev('${r.revision_id}', 'reject')">Reject</button>
+              <button class="btn-primary" onclick="sendRev('${r.revision_id}')">Send to Client</button>
+            </div>
+          </div>
+          <div id="gate-msg" style="margin-top:8px; font-size:13px;"></div>
+          <div class="roi-box">${r.proposal.roi_settings_vs_custom_callout}</div>
+          ${diffHtml}
+
+          <h4>1. Extracted Requirements &amp; Task 1 Knowledge Brain Feasibility</h4>
+          <table>
+            <thead><tr><th style="width:90px;">ID</th><th>Requirement &amp; Source Quote</th><th style="width:240px;">Feasibility (Task 1 API)</th></tr></thead>
+            <tbody>${reqRows}</tbody>
+          </table>
+
+          <h4 style="margin-top:18px;">2. Developer Task Estimates (${r.estimate.currency_symbol}${r.estimate.hourly_rate_usd}/hr)</h4>
+          <table>
+            <thead><tr><th>ID</th><th>Task</th><th>Phase</th><th>Low</th><th>Likely</th><th>High</th></tr></thead>
+            <tbody>${estRows}</tbody>
+          </table>
+          <div style="margin-top:10px; font-size:13px; background:#f8fafc; padding:10px; border-radius:8px;">
+            <strong>Low:</strong> ${r.estimate.total_low_hours}h (${r.estimate.currency_symbol}${r.estimate.estimated_cost_low.toLocaleString()}) ·
+            <strong>Likely + Contingency (${r.estimate.contingency_hours}h):</strong> ${(r.estimate.total_likely_hours + r.estimate.contingency_hours).toFixed(1)}h (<strong>${r.estimate.currency_symbol}${r.estimate.estimated_cost_likely.toLocaleString()}</strong>) ·
+            <strong>High:</strong> ${r.estimate.total_high_hours}h (${r.estimate.currency_symbol}${r.estimate.estimated_cost_high.toLocaleString()})
+          </div>
+
+          <h4 style="margin-top:18px;">3. Client-Ready Proposal Preview</h4>
+          <pre>${r.proposal.markdown_document}</pre>
+        </div>
+      `;
+    }
+
+    async function approveRev(revId, decision) {
+      const resp = await fetch(`/api/revisions/${revId}/approval`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ decision, reviewer_name: 'Senior Consultant', notes: 'Reviewed SOW, feasibility, and estimates.' })
+      });
+      if (resp.ok) {
+        await loadRevisions(selectedProject.project_id);
+        document.getElementById('gate-msg').innerHTML = `<span style="color:var(--success);">Revision marked ${decision.toUpperCase()}.</span>`;
+      }
+    }
+
+    async function sendRev(revId) {
+      const resp = await fetch(`/api/revisions/${revId}/send`, { method: 'POST' });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('gate-msg').innerHTML = `<span style="color:var(--danger); font-weight:600;">${data.detail}</span>`;
+        return;
+      }
+      await loadRevisions(selectedProject.project_id);
+      document.getElementById('gate-msg').innerHTML = `<span style="color:var(--success); font-weight:600;">${data.message}</span>`;
+    }
+
+    checkHealth();
+    loadProjects();
+  </script>
+</body>
+</html>

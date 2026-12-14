@@ -1,0 +1,32 @@
+MEETING TRANSCRIPT: Meeting A — Website Improvements & Search Overhaul
+Project: LocalHome Pros Directory Modernization
+Date: 2026-10-08
+Participants:
+- Maya Patel (Founder, LocalHome Pros — Client)
+- Alex Chen (Senior Tech Consultant — Agency)
+
+[00:00:15] Alex Chen: Thanks for making time today, Maya. Walk me through what's frustrating your users on LocalHome Pros right now.
+
+[00:00:32] Maya Patel: Sure! We have about 1,800 verified home contractors on Brilliant Directories—plumbers, electricians, roofers, HVAC. The biggest complaint from homeowners is our search isn't great. People type a service and a city and still have to scroll through 40 results. We want customers to find contractors faster, and we definitely need better search filters—like filtering by sub-category, star rating, and whether they offer 24/7 emergency service.
+
+[00:01:28] Alex Chen: Got it. Before we jump to custom code, Brilliant Directories already has built-in member search filter settings and Google Maps location search. Are you currently using Google Maps autocomplete on your search bar?
+
+[00:01:46] Maya Patel: Actually no, our location search breaks half the time because we never properly set up the Google Maps API key. Fixing that and turning on proper city/zip autocomplete is a must-have.
+
+[00:02:15] Alex Chen: That's likely configuration plus API setup rather than custom software. What else is on your list?
+
+[00:02:28] Maya Patel: Second, mobile experience. Over 70% of our homeowners visit on phones, and our header navigation has too many links, the logo looks stretched, and search results take forever to scroll. We want a cleaner mobile header menu, a properly sized logo, and faster mobile search result cards.
+
+[00:03:12] Alex Chen: Okay—navigation menu cleanup and logo sizing live in Design Settings and Menu Manager, while custom mobile result cards may need template work. Anything else?
+
+[00:03:29] Maya Patel: Yes! Two more things. First, we want to add a full-width looping video hero banner on our homepage to make the brand feel more modern. Second, maybe add AI search as well? Like where a homeowner types "my basement pipe burst at midnight" and it figures out they need an emergency plumber nearby.
+
+[00:04:15] Alex Chen: Let's be careful on "AI search"—that's a broad idea. Do you have a budget range, target launch date, and success metric in mind?
+
+[00:04:30] Maya Patel: Good question. We'd like Phase 1 live by November 20, 2026 before the winter storm season hits. Our total budget for this phase is around $4,500 to $6,000. On AI search, honestly we aren't sure yet how expensive it is—if it blows the budget, treat it as optional or Phase 2, and give us a clear quote separately. Also, please double-check our custom domain and SSL certificate because some Safari users saw a security warning last month.
+
+[00:05:22] Alex Chen: Understood. And just to clarify exclusions—are we changing your membership billing plans or migrating new contractor data in this project?
+
+[00:05:35] Maya Patel: No, keep membership pricing and billing untouched for now. We'll provide the new logo file and homepage video MP4 by October 15.
+
+[00:05:55] Alex Chen: Perfect. I'll check which filter and mobile requirements can be handled through existing Brilliant Directories settings versus custom code, and send over a formal Scope of Work, task hour breakdown, and proposal for your sign-off.
