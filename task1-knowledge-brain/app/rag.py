@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 from typing import Any
 
@@ -152,26 +153,34 @@ class GroundedRAGPipeline:
         )
         delay = 5.0
         last_exc: Exception | None = None
+        use_json_mode = True
         for attempt in range(1, max_retries + 1):
             try:
-                async with httpx.AsyncClient(timeout=40.0) as client:
+                req_body: dict[str, Any] = {
+                    "model": model,
+                    "temperature": 0.0,
+                    "max_tokens": 1200,
+                    "messages": [
+                        {"role": "system", "content": self.system_prompt + json_instruction},
+                        {"role": "user", "content": user_payload},
+                    ],
+                }
+                if "gpt-oss" in model:
+                    req_body["reasoning_effort"] = "low"
+                if use_json_mode:
+                    req_body["response_format"] = {"type": "json_object"}
+                async with httpx.AsyncClient(timeout=45.0) as client:
                     resp = await client.post(
                         "https://api.groq.com/openai/v1/chat/completions",
                         headers={
                             "Authorization": f"Bearer {self.settings.groq_api_key}",
                             "Content-Type": "application/json",
                         },
-                        json={
-                            "model": model,
-                            "temperature": 0.0,
-                            "max_tokens": 600,
-                            "response_format": {"type": "json_object"},
-                            "messages": [
-                                {"role": "system", "content": self.system_prompt + json_instruction},
-                                {"role": "user", "content": user_payload},
-                            ],
-                        },
+                        json=req_body,
                     )
+                if resp.status_code == 400 and use_json_mode and "json_validate_failed" in resp.text:
+                    use_json_mode = False
+                    continue
                 if resp.status_code == 429:
                     retry_after = float(resp.headers.get("retry-after", "0") or 0)
                     wait_s = max(retry_after + 1.0, delay)
@@ -187,10 +196,12 @@ class GroundedRAGPipeline:
                     )
                 resp.raise_for_status()
                 body = resp.json()
-                raw_text = body["choices"][0]["message"]["content"]
+                raw_text = body["choices"][0]["message"]["content"] or "{}"
+                match = re.search(r"\{.*\}", raw_text, flags=re.DOTALL)
+                parsed_json = json.loads(match.group(0) if match else raw_text)
                 usage = body.get("usage", {})
                 return (
-                    json.loads(raw_text),
+                    parsed_json,
                     int(usage.get("prompt_tokens", 0)),
                     int(usage.get("completion_tokens", 0)),
                 )

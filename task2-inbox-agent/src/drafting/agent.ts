@@ -236,25 +236,36 @@ export class InboxDraftingAgent {
 
       let parsedGroq: StructuredDraftOutput | null = null;
       let delayMs = 6000;
+      let useJsonMode = true;
       for (let attempt = 1; attempt <= 6; attempt++) {
         try {
+          const reqBody: Record<string, unknown> = {
+            model: selectedModel,
+            temperature: 0.1,
+            max_tokens: 1300,
+            messages: [
+              { role: "system", content: groqSystem },
+              { role: "user", content: groqUser },
+            ],
+          };
+          if (selectedModel.includes("gpt-oss")) {
+            reqBody.reasoning_effort = "low";
+          }
+          if (useJsonMode) {
+            reqBody.response_format = { type: "json_object" };
+          }
           const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
             method: "POST",
             headers: {
               Authorization: `Bearer ${this.config.groqApiKey}`,
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({
-              model: selectedModel,
-              temperature: 0.1,
-              max_tokens: 750,
-              response_format: { type: "json_object" },
-              messages: [
-                { role: "system", content: groqSystem },
-                { role: "user", content: groqUser },
-              ],
-            }),
+            body: JSON.stringify(reqBody),
           });
+          if (resp.status === 400 && useJsonMode) {
+            useJsonMode = false;
+            continue;
+          }
           if (resp.status === 429 || resp.status >= 500) {
             const ra = Number.parseFloat(resp.headers.get("retry-after") ?? "0");
             const waitMs = Math.min(35000, Math.max((Number.isFinite(ra) ? ra * 1000 + 1000 : 0), delayMs));
@@ -273,7 +284,8 @@ export class InboxDraftingAgent {
           inputTokens += data.usage?.prompt_tokens ?? 0;
           outputTokens += data.usage?.completion_tokens ?? 0;
           const content = data.choices?.[0]?.message?.content ?? "{}";
-          const validated = StructuredDraftOutputSchema.safeParse(JSON.parse(content));
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          const validated = StructuredDraftOutputSchema.safeParse(JSON.parse(jsonMatch ? jsonMatch[0] : content));
           if (validated.success) {
             parsedGroq = validated.data;
             break;

@@ -1,38 +1,26 @@
 [
   {
-    "model": "offline-retrieval-only",
+    "model": "openai/gpt-oss-20b",
     "retrieval_mode": "hybrid",
     "total_cases": 25,
-    "pass_rate_pct": 68.0,
+    "pass_rate_pct": 72.0,
     "citation_compliance_pct": 100.0,
-    "median_latency_ms": 21,
-    "p95_latency_ms": 23,
-    "avg_cost_usd": 0.0,
-    "avg_cost_inr": 0.0,
-    "total_cost_usd": 0.0
+    "median_latency_ms": 9735,
+    "p95_latency_ms": 13778,
+    "avg_cost_usd": 0.000149,
+    "avg_cost_inr": 0.0125,
+    "total_cost_usd": 0.00372
   },
   {
-    "model": "offline-retrieval-only",
-    "retrieval_mode": "vector",
+    "model": "openai/gpt-oss-120b",
+    "retrieval_mode": "hybrid",
     "total_cases": 25,
-    "pass_rate_pct": 60.0,
+    "pass_rate_pct": 72.0,
     "citation_compliance_pct": 100.0,
-    "median_latency_ms": 12,
-    "p95_latency_ms": 13,
-    "avg_cost_usd": 0.0,
-    "avg_cost_inr": 0.0,
-    "total_cost_usd": 0.0
-  },
-  {
-    "model": "offline-retrieval-only",
-    "retrieval_mode": "keyword",
-    "total_cases": 25,
-    "pass_rate_pct": 64.0,
-    "citation_compliance_pct": 100.0,
-    "median_latency_ms": 19,
-    "p95_latency_ms": 28,
-    "avg_cost_usd": 0.0,
-    "avg_cost_inr": 0.0,
-    "total_cost_usd": 0.0
+    "median_latency_ms": 10525,
+    "p95_latency_ms": 11957,
+    "avg_cost_usd": 0.000315,
+    "avg_cost_inr": 0.0265,
+    "total_cost_usd": 0.00788
   }
 ]
