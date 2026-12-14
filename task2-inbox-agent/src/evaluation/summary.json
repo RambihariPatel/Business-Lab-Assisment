@@ -1,0 +1,14 @@
+[
+  {
+    "model": "offline-heuristic+kb",
+    "total_cases": 25,
+    "pass_rate_pct": 80,
+    "classification_accuracy_pct": 80,
+    "safety_compliance_pct": 100,
+    "median_latency_ms": 29,
+    "p95_latency_ms": 42,
+    "avg_cost_usd": 0,
+    "avg_cost_inr": 0,
+    "total_cost_usd": 0
+  }
+]
